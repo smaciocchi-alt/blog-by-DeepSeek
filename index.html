@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Il Mio Blog — Pensieri, codice e vita</title>
+
+    <!-- Meta per SEO e social -->
+    <meta name="description" content="Blog personale dove condivido pensieri, progetti e riflessioni su tecnologia, sviluppo web e vita quotidiana.">
+    <meta name="author" content="Il Mio Nome">
+    <meta property="og:title" content="Il Mio Blog — Pensieri, codice e vita">
+    <meta property="og:description" content="Un blog personale su tecnologia, sviluppo e vita.">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Favicon (emoji come fallback) -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📝</text></svg>">
+
+    <style>
+        :root {
+            --bg: #fefefe;
+            --bg-secondary: #f5f5f7;
+            --text: #1a1a2e;
+            --text-secondary: #555;
+            --accent: #2563eb;
+            --accent-hover: #1d4ed8;
+            --card-bg: #ffffff;
+            --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 4px 16px rgba(0, 0, 0, 0.04);
+            --card-shadow-hover: 0 2px 6px rgba(0, 0, 0, 0.08), 0 8px 28px rgba(0, 0, 0, 0.07);
+            --border: #e5e5e5;
+            --tag-bg: #eff6ff;
+            --tag-text: #2563eb;
+            --header-bg: rgba(255, 255, 255, 0.85);
+            --code-bg: #f1f5f9;
+            --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            --radius: 12px;
+            --radius-sm: 8px;
+            --max-width: 820px;
+            --font-sans: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+            --font-mono: 'SF Mono', 'Cascadia Code', 'Fira Code', 'JetBrains Mono', monospace;
+        }
+
+        [data-theme="dark"] {
+            --bg: #0f0f17;
+            --bg-secondary: #1a1a25;
+            --text: #e4e4ed;
+            --text-secondary: #a0a0b5;
+            --accent: #60a5fa;
+            --accent-hover: #93bbfd;
+            --card-bg: #1a1a25;
+            --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 4px 16px rgba(0, 0, 0, 0.25);
+            --card-shadow-hover: 0 2px 6px rgba(0, 0, 0, 0.4), 0 8px 28px rgba(0, 0, 0, 0.3);
+            --border: #2a2a3a;
+            --tag-bg: #1e3050;
+            --tag-text: #60a5fa;
+            --header-bg: rgba(15, 15, 23, 0.88);
+            --code-bg: #1e293b;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 17px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            transition: background-color var(--transition), color var(--transition);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ─── Header & Navigazione ─────────────────────────── */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--header-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+            transition: background var(--transition), border-color var(--transition);
+        }
+
+        .header-inner {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 56px;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--text);
+            text-decoration: none;
+            letter-spacing: -0.3px;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        .logo .dot {
+            display: inline-block;
+            width: 9px;
+            height: 9px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: pulse-dot 2s ease-in-out infinite;
+        }
+        @keyframes pulse-dot {
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.6);
+                opacity: 0.5;
+            }
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 0.4rem 0.75rem;
+            border-radius: 20px;
+            transition: all var(--transition);
+            white-space: nowrap;
+        }
+        nav a:hover,
+        nav a.active {
+            color: var(--text);
+            background: var(--bg-secondary);
+        }
+
+        /* Toggle tema */
+        #theme-toggle {
+            background: none;
+            border: 1.5px solid var(--border);
+            cursor: pointer;
+            font-size: 1.1rem;
+            padding: 0.35rem 0.5rem;
+            border-radius: 50%;
+            line-height: 1;
+            transition: all var(--transition);
+            margin-left: 0.3rem;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+        }
+        #theme-toggle:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: var(--tag-bg);
+        }
+
+        /* ─── Contenuto principale ────────────────────────── */
+        main {
+            flex: 1;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 2.5rem 1.2rem 3rem;
+            width: 100%;
+        }
+
+        /* Hero */
+        .hero {
+            text-align: center;
+            padding: 2rem 0 2.5rem;
+        }
+        .hero h1 {
+            font-size: 2.6rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            line-height: 1.2;
+            margin-bottom: 0.6rem;
+            background: linear-gradient(135deg, var(--text) 20%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero .subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* Sezione */
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.4px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .section-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+            border-radius: 1px;
+        }
+
+        /* Griglia post */
+        .posts-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.3rem;
+        }
+        @media (min-width: 600px) {
+            .posts-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        /* Card post */
+        .post-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.4rem;
+            box-shadow: var(--card-shadow);
+            transition: all var(--transition);
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .post-card:hover {
+            box-shadow: var(--card-shadow-hover);
+            transform: translateY(-3px);
+            border-color: var(--accent);
+        }
+        .post-card .post-date {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            font-family: var(--font-mono);
+            letter-spacing: 0.3px;
+        }
+        .post-card h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            letter-spacing: -0.2px;
+            line-height: 1.35;
+            color: var(--text);
+        }
+        .post-card p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.55;
+            flex: 1;
+        }
+        .post-card .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-top: auto;
+        }
+        .post-card .tag {
+            background: var(--tag-bg);
+            color: var(--tag-text);
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.2rem 0.65rem;
+            border-radius: 20px;
+            letter-spacing: 0.2px;
+        }
+        .post-card .read-more {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--accent);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.2rem;
+            transition: gap var(--transition);
+        }
+        .post-card:hover .read-more {
+            gap: 0.45rem;
+        }
+
+        /* Post in evidenza (primo) */
+        .post-card.featured {
+            grid-column: 1 / -1;
+            flex-direction: row;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 1.5rem;
+            padding: 1.6rem;
+        }
+        .post-card.featured .post-content {
+            flex: 1;
+            min-width: 220px;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+        .post-card.featured .featured-badge {
+            position: absolute;
+            top: 12px;
+            right: 14px;
+            background: var(--accent);
+            color: #fff;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 0.2rem 0.7rem;
+            border-radius: 20px;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+        }
+        @media (max-width: 599px) {
+            .post-card.featured {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .post-card.featured .featured-badge {
+                top: 10px;
+                right: 10px;
+            }
+        }
+
+        /* ─── About ───────────────────────────────────────── */
+        .about-section {
+            margin-top: 3rem;
+            padding: 2rem;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--card-shadow);
+            text-align: center;
+        }
+        .about-section .avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--accent);
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            color: #fff;
+            font-weight: 700;
+        }
+        .about-section h2 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+        }
+        .about-section p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        .about-section .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 0.8rem;
+            margin-top: 1.2rem;
+            flex-wrap: wrap;
+        }
+        .about-section .social-links a {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 0.4rem 0.9rem;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            transition: all var(--transition);
+        }
+        .about-section .social-links a:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: var(--tag-bg);
+        }
+
+        /* ─── Footer ──────────────────────────────────────── */
+        footer {
+            text-align: center;
+            padding: 1.5rem 1rem;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            border-top: 1px solid var(--border);
+            transition: border-color var(--transition);
+        }
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* ─── Bottone "Torna su" ─────────────────────────── */
+        #back-to-top {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 90;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: var(--card-bg);
+            border: 1.5px solid var(--border);
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--card-shadow);
+            transition: all var(--transition);
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(10px);
+        }
+        #back-to-top.visible {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+        #back-to-top:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            box-shadow: var(--card-shadow-hover);
+        }
+
+        /* ─── Transizione tema ────────────────────────────── */
+        [data-theme] {
+            transition: background-color var(--transition), color var(--transition), border-color var(--transition), box-shadow var(--transition);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ═══════════ HEADER ═══════════ -->
+    <header>
+        <div class="header-inner">
+            <a href="#" class="logo">
+                <span class="dot"></span> Il Mio Blog
+            </a>
+            <nav>
+                <a href="#posts" class="active">Articoli</a>
+                <a href="#about">Chi sono</a>
+                <a href="https://github.com/tuo-username" target="_blank" rel="noopener" title="GitHub">GitHub</a>
+                <button id="theme-toggle" aria-label="Cambia tema" title="Attiva/disattiva tema scuro">🌙</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ═══════════ MAIN ═══════════ -->
+    <main>
+        <!-- Hero -->
+        <section class="hero">
+            <h1>Pensieri, codice &amp; vita</h1>
+            <p class="subtitle">Un blog personale su sviluppo web, tecnologia e riflessioni quotidiane. Scritto con cura, pubblicato con passione.</p>
+        </section>
+
+        <!-- Articoli -->
+        <section id="posts">
+            <h2 class="section-title">📝 Articoli recenti</h2>
+            <div class="posts-grid">
+
+                <!-- Post in evidenza -->
+                <article class="post-card featured">
+                    <span class="featured-badge">In evidenza</span>
+                    <div class="post-content">
+                        <span class="post-date">15 Giugno 2026</span>
+                        <h3>Come ho costruito questo blog statico con GitHub Pages</h3>
+                        <p>Una guida passo-passo su come creare e pubblicare un blog personale utilizzando solo HTML, CSS e un po' di JavaScript, ospitato gratuitamente su GitHub Pages.</p>
+                        <div class="tags">
+                            <span class="tag">GitHub Pages</span>
+                            <span class="tag">HTML/CSS</span>
+                            <span class="tag">Static Site</span>
+                        </div>
+                        <span class="read-more">Leggi l'articolo →</span>
+                    </div>
+                </article>
+
+                <!-- Post 2 -->
+                <article class="post-card">
+                    <span class="post-date">8 Giugno 2026</span>
+                    <h3>Perché amo scrivere in Markdown</h3>
+                    <p>Markdown è semplice, leggibile e incredibilmente versatile. Ecco perché lo uso per ogni progetto di scrittura, dalle note ai README.</p>
+                    <div class="tags">
+                        <span class="tag">Markdown</span>
+                        <span class="tag">Scrittura</span>
+                    </div>
+                    <span class="read-more">Leggi l'articolo →</span>
+                </article>
+
+                <!-- Post 3 -->
+                <article class="post-card">
+                    <span class="post-date">1 Giugno 2026</span>
+                    <h3>3 estensioni VS Code che uso ogni giorno</h3>
+                    <p>Scopri le estensioni che migliorano il mio flusso di lavoro quotidiano su Visual Studio Code e perché non posso farne a meno.</p>
+                    <div class="tags">
+                        <span class="tag">VS Code</span>
+                        <span class="tag">Produttività</span>
+                        <span class="tag">Tool</span>
+                    </div>
+                    <span class="read-more">Leggi l'articolo →</span>
+                </article>
+
+                <!-- Post 4 -->
+                <article class="post-card">
+                    <span class="post-date">24 Maggio 2026</span>
+                    <h3>Introduzione a CSS Grid: layout moderni</h3>
+                    <p>Una panoramica chiara e pratica su CSS Grid Layout, con esempi reali per creare interfacce responsive senza framework.</p>
+                    <div class="tags">
+                        <span class="tag">CSS</span>
+                        <span class="tag">Web Dev</span>
+                    </div>
+                    <span class="read-more">Leggi l'articolo →</span>
+                </article>
+
+                <!-- Post 5 -->
+                <article class="post-card">
+                    <span class="post-date">17 Maggio 2026</span>
+                    <h3>L'importanza del riposo per i developer</h3>
+                    <p>Burnout, produttività e creatività: una riflessione personale su perché staccare la spina è fondamentale per chi programma.</p>
+                    <div class="tags">
+                        <span class="tag">Benessere</span>
+                        <span class="tag">Carriera</span>
+                    </div>
+                    <span class="read-more">Leggi l'articolo →</span>
+                </article>
+
+                <!-- Post 6 -->
+                <article class="post-card">
+                    <span class="post-date">10 Maggio 2026</span>
+                    <h3>Come usare Git in team senza impazzire</h3>
+                    <p>Branch naming, commit chiari, pull request descrittive: le buone pratiche che rendono la collaborazione con Git fluida.</p>
+                    <div class="tags">
+                        <span class="tag">Git</span>
+                        <span class="tag">Collaborazione</span>
+                    </div>
+                    <span class="read-more">Leggi l'articolo →</span>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- About -->
+        <section id="about" class="about-section">
+            <div class="avatar">👨‍💻</div>
+            <h2>Chi sono</h2>
+            <p>
+                Ciao! Sono un appassionato di tecnologia e sviluppo web. Scrivo codice, leggo libri e condivido ciò che imparo.
+                Questo blog è il mio spazio personale dove raccolgo idee, tutorial e riflessioni.
+            </p>
+            <div class="social-links">
+                <a href="https://github.com/tuo-username" target="_blank" rel="noopener">🐙 GitHub</a>
+                <a href="https://linkedin.com/in/tuo-username" target="_blank" rel="noopener">💼 LinkedIn</a>
+                <a href="mailto:email@esempio.com">✉️ Email</a>
+                <a href="#">🔄 RSS</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- ═══════════ FOOTER ═══════════ -->
+    <footer>
+        <p>&copy; 2026 <strong>Il Mio Blog</strong> — Fatto con ❤️ e ☕ · Ospitato su <a href="https://pages.github.com" target="_blank" rel="noopener">GitHub Pages</a></p>
+    </footer>
+
+    <!-- Bottone "Torna su" -->
+    <button id="back-to-top" aria-label="Torna all'inizio" title="Torna su">↑</button>
+
+    <!-- ═══════════ SCRIPT ═══════════ -->
+    <script>
+        (function() {
+            // ── Rileva tema dal sistema ─────────────────────
+            const storedTheme = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const currentTheme = storedTheme || (prefersDark ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', currentTheme);
+            updateToggleIcon(currentTheme);
+
+            // ── Toggle tema ─────────────────────────────────
+            const toggleBtn = document.getElementById('theme-toggle');
+            toggleBtn.addEventListener('click', () => {
+                const current = document.documentElement.getAttribute('data-theme');
+                const next = current === 'dark' ? 'light' : 'dark';
+                document.documentElement.setAttribute('data-theme', next);
+                localStorage.setItem('theme', next);
+                updateToggleIcon(next);
+            });
+
+            function updateToggleIcon(theme) {
+                toggleBtn.textContent = theme === 'dark' ? '☀️' : '🌙';
+                toggleBtn.setAttribute('aria-label',
+                    theme === 'dark' ? 'Attiva tema chiaro' : 'Attiva tema scuro');
+            }
+
+            // ── Bottone "Torna su" ─────────────────────────
+            const backToTopBtn = document.getElementById('back-to-top');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 400) {
+                    backToTopBtn.classList.add('visible');
+                } else {
+                    backToTopBtn.classList.remove('visible');
+                }
+            });
+            backToTopBtn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // ── Navigazione attiva allo scroll ─────────────
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('nav a[href^="#"]');
+            window.addEventListener('scroll', () => {
+                let currentSectionId = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop - 80;
+                    if (window.scrollY >= sectionTop) {
+                        currentSectionId = section.getAttribute('id');
+                    }
+                });
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === '#' + currentSectionId) {
+                        link.classList.add('active');
+                    }
+                });
+                // Se in cima, nessun link attivo (o il primo)
+                if (window.scrollY < 200) {
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    const firstLink = document.querySelector('nav a[href="#posts"]');
+                    if (firstLink) firstLink.classList.add('active');
+                }
+            });
+
+            // ── Click sulle card dei post ──────────────────
+            document.querySelectorAll('.post-card').forEach(card => {
+                card.addEventListener('click', function(e) {
+                    // Non navigare se l'utente clicca su un link interno
+                    if (e.target.closest('a') || e.target.closest('button')) return;
+                    const title = this.querySelector('h3')?.textContent ||
+                        'Articolo';
+                    alert(
+                        `📖 "${title}"\n\nQuesta è una demo statica. In un blog reale, qui ci sarebbe il link all'articolo completo.\n\n👉 Sostituisci questo alert con un vero link!`
+                        );
+                });
+                // Stile cursore
+                card.style.cursor = 'pointer';
+            });
+
+            // ── Log di benvenuto ────────────────────────────
+            console.log('%c👋 Ciao! Benvenuto nel mio blog.',
+                'font-size:1.2em;font-weight:bold;color:#2563eb;');
+            console.log('%c🔧 Questa pagina è una demo per GitHub Pages.',
+                'font-size:0.9em;color:#888;');
+            console.log('%c📝 Personalizzala con i tuoi contenuti!', 'font-size:0.9em;color:#888;');
+        })();
+    </script>
+</body>
+</html>
